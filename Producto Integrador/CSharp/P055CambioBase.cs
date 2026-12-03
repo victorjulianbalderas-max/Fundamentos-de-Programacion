@@ -6,24 +6,20 @@ class P055CambioBase
 {
     static void Main()
     {
-        int n, b, d, i = 0, r = 0;
+        int n, b, d, r = 0, p = 1;
 
         Console.Write("Numero Base 10: ");
         n = int.Parse(Console.ReadLine());
         Console.Write("Convertir a base: ");
         b = int.Parse(Console.ReadLine());
 
+        // cada residuo va en su posicion (unidades, decenas, ...)
         while (n > 0)
         {
             d = n % b;
             n /= b;
-            i = i * 10 + d;
-        }
-        while (i > 0)
-        {
-            d = i % 10;
-            i /= 10;
-            r = r * 10 + d;
+            r = r + d * p;
+            p = p * 10;
         }
 
         Console.WriteLine();

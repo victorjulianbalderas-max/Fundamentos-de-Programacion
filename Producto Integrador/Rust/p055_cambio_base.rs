@@ -13,19 +13,15 @@ fn leer(msg: &str) -> String {
 fn main() {
     let mut n: i32 = leer("Numero Base 10: ").parse().unwrap();
     let b: i32 = leer("Convertir a base: ").parse().unwrap();
-    let mut i = 0;
     let mut r = 0;
+    let mut p = 1;
 
+    // cada residuo en su lugar: unidades, decenas, centenas...
     while n > 0 {
         let d = n % b;
         n /= b;
-        i = i * 10 + d;
-    }
-    // voltear los digitos
-    while i > 0 {
-        let d = i % 10;
-        i /= 10;
-        r = r * 10 + d;
+        r = r + d * p;
+        p = p * 10;
     }
 
     println!();

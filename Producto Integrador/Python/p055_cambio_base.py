@@ -3,20 +3,16 @@
 
 n = int(input("Numero Base 10: "))
 b = int(input("Convertir a base: "))
-i = 0
 r = 0
+p = 1
 
-# primero saco los residuos (quedan al reves)
+# cada residuo lo pongo en su lugar (unidades, decenas, centenas...)
+# asi no se pierden los ceros, por ejemplo 10 en base 2 = 1010
 while n > 0:
     d = n % b
     n //= b
-    i = i * 10 + d
-
-# y aqui los volteo
-while i > 0:
-    d = i % 10
-    i //= 10
-    r = r * 10 + d
+    r = r + d * p
+    p = p * 10
 
 print()
 print("Resultado:", r)
